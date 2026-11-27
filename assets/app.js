@@ -209,6 +209,10 @@ function normalize(d) {
     taxes: d.taxes && typeof d.taxes === 'object' ? d.taxes : null,
     // Hóa đơn phí sàn hằng tháng (PiShip, đối soát) – xem invoiceExtraIn
     platformInvoices: Array.isArray(d.platformInvoices) ? d.platformInvoices : [],
+    // Kho vận (ops.js), ghi chú (tools.js), thông tin phụ (lần sao lưu gần nhất…)
+    inventory: d.inventory && typeof d.inventory === 'object' ? d.inventory : null,
+    notes: Array.isArray(d.notes) ? d.notes : [],
+    meta: d.meta && typeof d.meta === 'object' ? d.meta : {},
     demo: !!d.demo,
   };
 }
@@ -513,7 +517,8 @@ const VIEWS = {
 };
 function route() {
   const key = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'dashboard';
-  $$('.nav a').forEach(a => a.classList.toggle('active', a.dataset.view === key));
+  // Link kênh bán hàng (data-ch) chỉ sáng khi Tổng quan đang lọc đúng kênh đó
+  $$('.nav a').forEach(a => a.classList.toggle('active', a.dataset.view === key && (a.dataset.ch || '') === (key === 'dashboard' ? (ui.ceoChannel || '') : '')));
   $('#page-title').textContent = VIEWS[key].title;
   destroyCharts();
   VIEWS[key].render($('#view'));
@@ -1713,6 +1718,7 @@ function renderSettings(el) {
   });
 }
 function exportData() {
+  state.meta = { ...(state.meta || {}), lastBackup: new Date().toISOString() }; save();
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = `fashion-store-backup-${todayStr()}.json`;

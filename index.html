@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Tăng số ?v= mỗi lần cập nhật để trình duyệt tải bản mới thay vì bản lưu đệm -->
-  <link rel="stylesheet" href="assets/style.css?v=16">
+  <link rel="stylesheet" href="assets/style.css?v=17">
 </head>
 <body>
   <aside class="sidebar">
@@ -18,15 +18,29 @@
       <div><b>Fashion Store</b><small>Bảng quản trị</small></div>
     </div>
     <nav class="nav">
-      <a href="#dashboard" data-view="dashboard">Tổng quan</a>
-      <a href="#orders" data-view="orders">Đơn hàng & Tracking</a>
-      <a href="#products" data-view="products">Sản phẩm & giá vốn</a>
-      <a href="#workflow" data-view="workflow">Workflow</a>
-      <a href="#social" data-view="social">Truyền thông Social</a>
-      <a href="#ads" data-view="ads">Chi phí quảng cáo</a>
-      <a href="#finance" data-view="finance">Thu – Chi</a>
+      <div class="nav-h">Tổng quan</div>
+      <a href="#dashboard" data-view="dashboard" data-action="ceoChannel" data-c="">CEO Dashboard</a>
+      <a href="#finance" data-view="finance">Báo cáo tài chính</a>
+      <a href="#orders" data-view="orders">Bán hàng (đơn & tracking)</a>
       <a href="#customers" data-view="customers">Khách hàng</a>
-      <a href="#settings" data-view="settings">Dữ liệu</a>
+      <a href="#products" data-view="products">Sản phẩm & giá vốn</a>
+      <a href="#inventory" data-view="inventory">Kho vận</a>
+      <a href="#shipping" data-view="shipping">Vận chuyển</a>
+      <a href="#returns" data-view="returns">Hoàn hàng</a>
+      <a href="#social" data-view="social">Marketing Social</a>
+      <a href="#ads" data-view="ads">Quảng cáo (Ads)</a>
+      <a href="#workflow" data-view="workflow">Workflow</a>
+      <a href="#custom" data-view="custom">Báo cáo tùy biến</a>
+      <div class="nav-h">Kênh bán hàng</div>
+      <a href="#dashboard" data-view="dashboard" data-ch="Shopee" data-action="ceoChannel" data-c="Shopee">Shopee</a>
+      <a href="#dashboard" data-view="dashboard" data-ch="TikTok Shop" data-action="ceoChannel" data-c="TikTok Shop">TikTok Shop</a>
+      <a href="#dashboard" data-view="dashboard" data-ch="Facebook" data-action="ceoChannel" data-c="Facebook">Facebook</a>
+      <a href="#dashboard" data-view="dashboard" data-ch="Website" data-action="ceoChannel" data-c="Website">Website</a>
+      <div class="nav-h">Tiện ích</div>
+      <a href="#alerts" data-view="alerts">Cảnh báo <b id="nav-alert-count" class="nav-badge" hidden></b></a>
+      <a href="#notes" data-view="notes">Ghi chú</a>
+      <a href="#export" data-view="export">Xuất báo cáo</a>
+      <a href="#settings" data-view="settings">Dữ liệu & cài đặt</a>
     </nav>
   </aside>
 
@@ -53,11 +67,14 @@
   <div id="toast" class="toast"></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-  <script src="assets/app.js?v=16"></script>
-  <script src="assets/import-shopee.js?v=16"></script>
-  <script src="assets/import-spx.js?v=16"></script>
-  <script src="assets/ads.js?v=16"></script>
-  <script src="assets/social.js?v=16"></script>
-  <script src="assets/workflow-org.js?v=16"></script>
+  <script src="assets/app.js?v=17"></script>
+  <script src="assets/import-shopee.js?v=17"></script>
+  <script src="assets/import-spx.js?v=17"></script>
+  <script src="assets/ads.js?v=17"></script>
+  <script src="assets/social.js?v=17"></script>
+  <script src="assets/workflow-org.js?v=17"></script>
+  <script src="assets/ceo.js?v=17"></script>
+  <script src="assets/ops.js?v=17"></script>
+  <script src="assets/tools.js?v=17"></script>
 </body>
 </html>
