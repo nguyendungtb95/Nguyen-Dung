@@ -117,6 +117,7 @@ function renderCeo(el) {
         ['Tỷ lệ hủy & hoàn', pct(d.badRate)], ['Affiliate / DT', ratioPct(d.affiliate, d.net)], ['Giá vốn / DT', ratioPct(d.cogs, d.net)]]
         .map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join('')}
     </div>
+    ${!f && typeof brandSummaryHtml === 'function' ? brandSummaryHtml(r) : ''}
     <div class="grid-2">
       <div class="card"><h3>Công việc hôm nay</h3>${typeof orgTodaySummary === 'function' ? orgTodaySummary() : ''}
         <ul class="list">${state.tasks.filter(t => t.status !== 'done' && t.due && t.due <= today).sort((a, b) => a.due.localeCompare(b.due)).slice(0, 6)

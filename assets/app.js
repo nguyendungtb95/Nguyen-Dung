@@ -5,7 +5,22 @@
    ========================================================= */
 
 /* ---------- Hằng số ---------- */
-const STORE_KEY = 'fsm-data-v1';
+/* Nhiều thương hiệu (workspace): mỗi thương hiệu một bộ dữ liệu riêng trong localStorage.
+   Thương hiệu đầu tiên dùng khóa cũ 'fsm-data-v1' để giữ nguyên dữ liệu đã có. */
+const WS_LIST_KEY = 'fsm-workspaces', WS_CUR_KEY = 'fsm-current-ws', BASE_KEY = 'fsm-data-v1';
+const wsRead = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const wsWrite = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } };
+function workspaces() {
+  let list = null;
+  try { list = JSON.parse(wsRead(WS_LIST_KEY) || 'null'); } catch (e) { }
+  if (!Array.isArray(list) || !list.length) {
+    list = [{ id: 'dames', name: 'DAMES', key: BASE_KEY }, { id: 'griton', name: 'GRITON', key: BASE_KEY + ':griton' }];
+    wsWrite(WS_LIST_KEY, JSON.stringify(list));
+  }
+  return list;
+}
+const currentWs = () => { const list = workspaces(); return list.find(w => w.id === wsRead(WS_CUR_KEY)) || list[0]; };
+const STORE_KEY = currentWs().key;
 const STATUSES = [
   { key: 'new',       label: 'Mới',         color: '#64748b' },
   { key: 'confirmed', label: 'Đã xác nhận', color: '#2563eb' },
@@ -178,7 +193,8 @@ function load() {
       setTimeout(() => alert('Không đọc được dữ liệu đã lưu. Một bản sao dự phòng đã được giữ lại trong trình duyệt – đừng xóa dữ liệu, hãy báo lại để được hỗ trợ khôi phục.'), 300);
     }
   }
-  const d = seed();
+  // Thương hiệu gốc lần đầu mở: dữ liệu mẫu để xem thử; thương hiệu thêm sau: bắt đầu trống
+  const d = STORE_KEY === BASE_KEY ? seed() : normalize({});
   if (!raw) { try { localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch (e) { } }
   return d;
 }
@@ -1721,7 +1737,7 @@ function exportData() {
   state.meta = { ...(state.meta || {}), lastBackup: new Date().toISOString() }; save();
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = `fashion-store-backup-${todayStr()}.json`;
+  a.href = URL.createObjectURL(blob); a.download = `sao-luu-${String(currentWs().name).trim().replace(/[\s\\/:*?"<>|]+/g, '-')}-${todayStr()}.json`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
